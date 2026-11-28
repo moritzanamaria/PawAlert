@@ -1,16 +1,143 @@
-# React + Vite
+<p align="center">
+  <img src="public/pawalert-logo.png" alt="PawAlert" width="320">
+</p>
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+<p align="center">
+  <strong>Prijava izgubljenih i viđenih životinja u Osijeku</strong><br>
+  Završni projekt, Edunova – Frontend developer (FD4)
+</p>
 
-Currently, two official plugins are available:
+<p align="center">
+  <a href="https://edunova33.origo.hr/">🔗 Demo: edunova33.origo.hr</a>
+</p>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## O projektu
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**PawAlert** je web aplikacija u kojoj građani prijavljuju izgubljene, pronađene, ozlijeđene ili napuštene životinje i prate njihove tragove na karti grada. Svaka prijava ima vremensku crtu tragova (gdje je i kada životinja viđena), pa se kretanje životinje vidi na jednom mjestu.
 
-## Expanding the ESLint configuration
+### Glavne mogućnosti
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Katalog prijava** s pretragom i filtrima (tip prijave, vrsta, oznake, datum)
+- **Detalji slučaja**: karta s tragovima, vremenska crta (react-chrono) i QR kod
+- **Prijava i tragovi**: odabir lokacije na karti (Leaflet), upload i obrezivanje slike
+- **Letak za ispis (PDF)** s fotografijom i QR kodom, spreman za lijepljenje po kvartu
+- **Izvoz** prijava u Word (.docx) i XML
+- **Nadzorna ploča** sa statistikom (Highcharts), samo za administratora
+- **Šifrarnici**: tipovi prijava, vrste životinja, oznake (s bojom)
+- **Korisnici i uloge**: registracija, prijava, moj profil i promjena lozinke (bcrypt)
+- **Generiranje testnih podataka** (faker)
+- Prilagođeno mobitelu, s pristupačnim elementima (poveznica „Preskoči na sadržaj”, fokus, kontrast)
+
+### Uloge
+
+| Uloga | Što može |
+|---|---|
+| Gost | Početna, katalog, detalji slučaja, registracija i prijava |
+| Korisnik | Sve što i gost, plus nove prijave i tragovi, uređivanje i moj profil |
+| Admin | Sve navedeno, plus nadzorna ploča, pregledi, šifrarnici, operateri i generiranje podataka |
+
+## Tehnologije
+
+| Područje | Alati |
+|---|---|
+| Osnova | React 19, Vite 8, React Router 7 |
+| Izgled | React-Bootstrap, Bootstrap 5.3, SCSS (sass), react-icons |
+| Podaci | Firebase Firestore (ili memorija / localStorage) |
+| Validacija i sigurnost | Zod, bcryptjs |
+| Karte i vrijeme | Leaflet, react-leaflet, react-chrono, react-datepicker, date-fns |
+| Izvoz | jsPDF, docx, file-saver, qrcode |
+| Grafovi | Highcharts |
+| Ostalo | @faker-js/faker, react-easy-crop, @uiw/react-color |
+| Kvaliteta koda | oxlint |
+| Slike (poslužitelj) | PHP skripte u `public/backend/` |
+
+## Pokretanje
+
+### Preduvjeti
+
+- Node.js 20 ili noviji, npm
+- Firebase projekt s Firestore bazom (ako se koristi izvor `firebase`)
+- PHP (samo za lokalni upload slika)
+
+### Instalacija
+
+```bash
+git clone https://github.com/moritzanamaria/pawalert.git
+cd pawalert
+npm install
+```
+
+### Varijable okoline
+
+U korijenu projekta napravi datoteku `.env` (ona se **ne** commita):
+
+```env
+VITE_FIREBASE_API_KEY=
+VITE_FIREBASE_AUTH_DOMAIN=
+VITE_FIREBASE_PROJECT_ID=
+VITE_FIREBASE_STORAGE_BUCKET=
+VITE_FIREBASE_MESSAGING_SENDER_ID=
+VITE_FIREBASE_APP_ID=
+```
+
+### Izvor podataka
+
+U `src/constants.js` odabire se gdje se podaci spremaju:
+
+```js
+// localStorage   memorija   firebase
+export const DATA_SOURCE = 'firebase'
+```
+
+Za izvore `memorija` i `localStorage` Firebase nije potreban, pa je to najbrži način za isprobavanje aplikacije.
+
+### Skripte
+
+```bash
+npm run dev       # razvojni poslužitelj (http://localhost:5173)
+npm run build     # produkcijski build u dist/
+npm run preview   # pregled builda
+npm run lint      # oxlint
+```
+
+### Upload slika lokalno
+
+Slike se spremaju preko PHP skripti (`spremiSliku.php`, `spremiSlikuFile.php`). U razvoju aplikacija ih zove na `http://localhost:8000/backend`, pa u drugom terminalu pokreni:
+
+```bash
+php -S localhost:8000 -t public
+```
+
+## Struktura projekta
+
+```
+src/
+  App.jsx            rute (javne, za prijavljene i za admina)
+  main.jsx           BrowserRouter > LoadingProvider > ModalProvider > AuthProvider > App
+  constants.js       nazivi ruta, izvor podataka, prefiksi za localStorage, URL slika
+  components/        Navbar, Sidebar, MapView, TragoviMapa, LokacijaPicker, BrandMark,
+                     LoadingSpinner, PotvrdaModal, konteksti (Auth, Loading, Modal)...
+  hooks/             useAuth, useLoading, useModal
+  pages/             Home, Katalog, DetaljiSlucaja, NadzornaPloca, MojProfil,
+                     GeneriranjePodataka, login/, registracija/, prijave/, tragovi/,
+                     tipovi_vrste/, oznake/, operateri/
+  services/          po entitetu: XService (fasada) + Memorija / LocalStorage / FireBase
+  schemas/           Zod sheme za validaciju formi
+  utils/             PDF letak, Word i XML izvoz, filteri, karta, obrada slika
+  styles/            SCSS: _varijable.scss + partiali, uključeni u main.scss
+public/
+  backend/           PHP skripte za spremanje slika
+  fonts/             fontovi za PDF letak
+```
+
+### Servisni sloj
+
+Svaki entitet (prijave, tragovi, tipovi, vrste, oznake, operateri) ima fasadu koja prema `DATA_SOURCE` odabire implementaciju. Komponente zato ne ovise o tome gdje su podaci spremljeni. Sve implementacije imaju iste funkcije: `get`, `getBySifra`, `dodaj`, `promijeni` i `obrisi`, a operateri još `prijava` i `promijeniLozinku`.
+
+## Autorica
+
+**Anamaria Moritz**: [github.com/moritzanamaria](https://github.com/moritzanamaria)
+
+Projekt je izrađen u sklopu tečaja *Frontend developer* u [Edunovi](https://edunova.hr/).
