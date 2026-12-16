@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/pawalert-logo.png" alt="PawAlert" width="320">
+  <img src="apps/web/public/pawalert-logo.png" alt="PawAlert" width="320">
 </p>
 
 <p align="center">
@@ -11,6 +11,7 @@
   <a href="https://edunova33.origo.hr/">🔗 Demo: edunova33.origo.hr</a>
 </p>
 
+> **Napomena:** repo se preuređuje u monorepo za PawAlert v2 (`apps/web` + `apps/api`). Verzija s tečaja sačuvana je pod tagom [`v1.0-edunova`](https://github.com/moritzanamaria/pawalert/tree/v1.0-edunova).
 ---
 
 ## O projektu
@@ -65,13 +66,13 @@
 
 ```bash
 git clone https://github.com/moritzanamaria/pawalert.git
-cd pawalert
+cd pawalert/apps/web
 npm install
 ```
 
 ### Varijable okoline
 
-U korijenu projekta napravi datoteku `.env` (ona se **ne** commita):
+U mapi apps/web napravi datoteku `.env` (ona se **ne** commita):
 
 ```env
 VITE_FIREBASE_API_KEY=
@@ -84,7 +85,7 @@ VITE_FIREBASE_APP_ID=
 
 ### Izvor podataka
 
-U `src/constants.js` odabire se gdje se podaci spremaju:
+U `apps/web/src/constants.js` odabire se gdje se podaci spremaju:
 
 ```js
 // localStorage   memorija   firebase
@@ -95,6 +96,8 @@ Za izvore `memorija` i `localStorage` Firebase nije potreban, pa je to najbrži 
 
 ### Skripte
 
+Sve naredbe pokreću se u mapi `apps/web`.
+
 ```bash
 npm run dev       # razvojni poslužitelj (http://localhost:5173)
 npm run build     # produkcijski build u dist/
@@ -104,13 +107,15 @@ npm run lint      # oxlint
 
 ### Upload slika lokalno
 
-Slike se spremaju preko PHP skripti (`spremiSliku.php`, `spremiSlikuFile.php`). U razvoju aplikacija ih zove na `http://localhost:8000/backend`, pa u drugom terminalu pokreni:
+Slike se spremaju preko PHP skripti (`spremiSliku.php`, `spremiSlikuFile.php`). U razvoju aplikacija ih zove na `http://localhost:8000/backend`, pa u drugom terminalu u mapi `apps/web`, pokreni:
 
 ```bash
 php -S localhost:8000 -t public
 ```
 
 ## Struktura projekta
+
+Sve putanje su unutar mape apps/web/.
 
 ```
 src/
