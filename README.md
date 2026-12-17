@@ -11,6 +11,11 @@
   <a href="https://edunova33.origo.hr/">🔗 Demo: edunova33.origo.hr</a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/moritzanamaria/pawalert/actions/workflows/ci.yml"><img src="https://github.com/moritzanamaria/pawalert/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2d8a68" alt="MIT license"></a>
+</p>
+
 >  **Napomena:** verzija predana na tečaju sačuvana je pod tagom [`v1.0-edunova`](https://github.com/moritzanamaria/pawalert/tree/v1.0-edunova). Projekt nastavljam razvijati kao PawAlert v2.
 ---
 
@@ -74,7 +79,51 @@
 | Kvaliteta koda | oxlint |
 | Slike (poslužitelj) | PHP skripte u `public/backend/` |
 
-## Pokretanje
+### PawAlert v2 (u izradi)
+
+| Područje | Alati |
+|---|---|
+| API | Laravel 13 (PHP 8.5), REST pod `/api/v1` |
+| Baza | PostgreSQL 18 + PostGIS |
+| Testovi i kvaliteta | Pest, Pint, oxlint |
+| Okruženje | Docker Compose (api, web, db, mailpit, queue) |
+| CI | GitHub Actions (stil, testovi, lint i build na svaki PR) |
+
+Važne tehničke odluke opisane su u [`docs/decisions`](docs/decisions): [monorepo](docs/decisions/0001-monorepo.md) i [Laravel + Sanctum](docs/decisions/0002-laravel-sanctum.md).
+
+## Pokretanje kroz Docker (v2)
+
+Potreban je samo [Docker Desktop](https://www.docker.com/products/docker-desktop/), a PHP i Node nije potrebno instalirati.
+
+```bash
+git clone https://github.com/moritzanamaria/pawalert.git
+cd pawalert
+cp apps/api/.env.example apps/api/.env
+docker compose run --rm api composer install
+docker compose run --rm api php artisan key:generate
+docker compose up -d --build
+docker compose exec api php artisan migrate
+```
+
+Na Windowsu (PowerShell) umjesto `cp` koristi `Copy-Item`.
+
+| Servis | Adresa |
+|---|---|
+| Frontend (Vite) | http://localhost:5173 |
+| API health | http://localhost:8000/api/v1/health |
+| Mailpit (lokalni e-mailovi) | http://localhost:8025 |
+| PostgreSQL | localhost:5432 (korisnik i baza `pawalert`) |
+
+Korisne naredbe:
+
+```bash
+docker compose exec api php artisan test       # testovi (Pest)
+docker compose exec api vendor/bin/pint        # stil PHP koda
+docker compose logs -f web                     # logovi frontenda
+docker compose down                            # zaustavi sve
+```
+
+## Pokretanje samo frontenda (bez Dockera)
 
 ### Preduvjeti
 
@@ -134,6 +183,20 @@ php -S localhost:8000 -t public
 ```
 
 ## Struktura projekta
+
+```
+apps/
+  api/        Laravel API (v2)
+  web/        React aplikacija
+docker/       Dockerfile za API
+docs/
+  decisions/  ADR zapisi (tehničke odluke)
+  screenshots/
+.github/      CI workflow i predlošci za Issue i PR
+docker-compose.yml
+```
+
+### Frontend (`apps/web`)
 
 Sve putanje su unutar mape apps/web/.
 
