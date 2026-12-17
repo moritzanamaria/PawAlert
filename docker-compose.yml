@@ -53,6 +53,26 @@ services:
     image: axllent/mailpit:v1.35
     ports:
       - "8025:8025"
-
+  queue:
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile
+    command: php artisan queue:work --tries=3
+    volumes:
+      - ./apps/api:/var/www/html
+    environment:
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: pawalert
+      DB_USERNAME: pawalert
+      DB_PASSWORD: pawalert
+      MAIL_MAILER: smtp
+      MAIL_HOST: mailpit
+      MAIL_PORT: 1025
+    depends_on:
+      db:
+        condition: service_healthy
+        
 volumes:
   db-data:
