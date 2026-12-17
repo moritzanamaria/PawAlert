@@ -11,9 +11,29 @@
   <a href="https://edunova33.origo.hr/">🔗 Demo: edunova33.origo.hr</a>
 </p>
 
-> **Napomena:** repo se preuređuje u monorepo za PawAlert v2 (`apps/web` + `apps/api`). Verzija s tečaja sačuvana je pod tagom [`v1.0-edunova`](https://github.com/moritzanamaria/pawalert/tree/v1.0-edunova).
+>  **Napomena:** verzija predana na tečaju sačuvana je pod tagom [`v1.0-edunova`](https://github.com/moritzanamaria/pawalert/tree/v1.0-edunova). Projekt nastavljam razvijati kao PawAlert v2.
 ---
 
+## Izgled aplikacije
+ 
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/pocetna.png" alt="Početna stranica" height="480"><br><sub>Početna</sub></td>
+    <td align="center"><img src="docs/screenshots/katalog.png" alt="Katalog prijava s filtrima" height="480"><br><sub>Katalog prijava</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/detalji-slucaja.png" alt="Detalji slučaja s kartom tragova" height="480"><br><sub>Detalji slučaja</sub></td>
+    <td align="center"><img src="docs/screenshots/nadzorna-ploca.png" alt="Nadzorna ploča sa statistikom" height="480"><br><sub>Nadzorna ploča</sub></td>
+  </tr>
+</table>
+ 
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="docs/screenshots/mobitel.png" alt="Prikaz na mobitelu" height="480"><br><sub>Prikaz na mobitelu</sub></td>
+    <td align="center" valign="bottom"><img src="docs/screenshots/letak.png" alt="Letak za ispis s QR kodom" height="480"><br><sub>Letak za ispis (PDF)</sub></td>
+  </tr>
+</table>
+ 
 ## O projektu
 
 **PawAlert** je web aplikacija u kojoj građani prijavljuju izgubljene, pronađene, ozlijeđene ili napuštene životinje i prate njihove tragove na karti grada. Svaka prijava ima vremensku crtu tragova (gdje je i kada životinja viđena), pa se kretanje životinje vidi na jednom mjestu.
