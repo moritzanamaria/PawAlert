@@ -32,6 +32,9 @@ services:
       DB_DATABASE: pawalert
       DB_USERNAME: pawalert
       DB_PASSWORD: pawalert
+      MAIL_MAILER: smtp
+      MAIL_HOST: mailpit
+      MAIL_PORT: 1025
     depends_on:
       db:
         condition: service_healthy
@@ -45,6 +48,11 @@ services:
       - /app/node_modules
     ports:
       - "5173:5173"
+
+  mailpit:
+    image: axllent/mailpit:v1.35
+    ports:
+      - "8025:8025"
 
 volumes:
   db-data:
