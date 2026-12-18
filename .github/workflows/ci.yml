@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   api:
-    name: API (Pint + Pest)
+    name: API (Pint + Larastan + Pest)
     runs-on: ubuntu-latest
     services:
       db:
@@ -57,6 +57,9 @@ jobs:
 
       - name: Check code style (Pint)
         run: vendor/bin/pint --test
+
+      - name: Static analysis (Larastan)
+        run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
 
       - name: Run tests (Pest)
         run: php artisan test
