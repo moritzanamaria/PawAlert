@@ -11,12 +11,13 @@ services:
       - "5432:5432"
     volumes:
       - db-data:/var/lib/postgresql
+      - ./docker/db/01-create-test-db.sql:/docker-entrypoint-initdb.d/01-create-test-db.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U pawalert -d pawalert"]
       interval: 5s
       timeout: 5s
       retries: 10
-
+ 
   api:
     build:
       context: .
@@ -25,20 +26,10 @@ services:
       - ./apps/api:/var/www/html
     ports:
       - "8000:8000"
-    environment:
-      DB_CONNECTION: pgsql
-      DB_HOST: db
-      DB_PORT: 5432
-      DB_DATABASE: pawalert
-      DB_USERNAME: pawalert
-      DB_PASSWORD: pawalert
-      MAIL_MAILER: smtp
-      MAIL_HOST: mailpit
-      MAIL_PORT: 1025
     depends_on:
       db:
         condition: service_healthy
-
+ 
   web:
     image: node:24-alpine
     working_dir: /app
@@ -48,11 +39,12 @@ services:
       - /app/node_modules
     ports:
       - "5173:5173"
-
+ 
   mailpit:
     image: axllent/mailpit:v1.35
     ports:
       - "8025:8025"
+ 
   queue:
     build:
       context: .
@@ -60,19 +52,10 @@ services:
     command: php artisan queue:work --tries=3
     volumes:
       - ./apps/api:/var/www/html
-    environment:
-      DB_CONNECTION: pgsql
-      DB_HOST: db
-      DB_PORT: 5432
-      DB_DATABASE: pawalert
-      DB_USERNAME: pawalert
-      DB_PASSWORD: pawalert
-      MAIL_MAILER: smtp
-      MAIL_HOST: mailpit
-      MAIL_PORT: 1025
     depends_on:
       db:
         condition: service_healthy
-        
+ 
 volumes:
   db-data:
+ 
