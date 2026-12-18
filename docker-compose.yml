@@ -11,6 +11,7 @@ services:
       - "5432:5432"
     volumes:
       - db-data:/var/lib/postgresql
+      - ./docker/db/01-create-test-db.sql:/docker-entrypoint-initdb.d/01-create-test-db.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U pawalert -d pawalert"]
       interval: 5s
@@ -54,6 +55,7 @@ services:
     ports:
       - "8025:8025"
   queue:
+
     build:
       context: .
       dockerfile: docker/api/Dockerfile
@@ -73,6 +75,6 @@ services:
     depends_on:
       db:
         condition: service_healthy
-        
+
 volumes:
   db-data:
