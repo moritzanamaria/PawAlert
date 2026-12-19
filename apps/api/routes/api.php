@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Api\V1\Auth\LoginController;
+use App\Http\Controllers\Api\V1\Auth\LogoutController;
 use App\Http\Controllers\Api\V1\Auth\MeController;
 use App\Http\Controllers\Api\V1\Auth\RegisterController;
 use App\Http\Controllers\Api\V1\HealthController;
@@ -13,7 +15,11 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
         ->middleware('throttle:6,1')
         ->name('register');
 
+    // Failed logins are limited per e-mail and IP inside LoginRequest.
+    Route::post('/login', LoginController::class)->name('login');
+
     Route::middleware('auth:sanctum')->group(function () {
         Route::get('/me', MeController::class)->name('me');
+        Route::post('/logout', LogoutController::class)->name('logout');
     });
 });
