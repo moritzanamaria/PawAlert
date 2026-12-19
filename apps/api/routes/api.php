@@ -4,6 +4,8 @@ use App\Http\Controllers\Api\V1\Auth\LoginController;
 use App\Http\Controllers\Api\V1\Auth\LogoutController;
 use App\Http\Controllers\Api\V1\Auth\MeController;
 use App\Http\Controllers\Api\V1\Auth\RegisterController;
+use App\Http\Controllers\Api\V1\Auth\ResendVerificationEmailController;
+use App\Http\Controllers\Api\V1\Auth\VerifyEmailController;
 use App\Http\Controllers\Api\V1\HealthController;
 use Illuminate\Support\Facades\Route;
 
@@ -21,5 +23,15 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
     Route::middleware('auth:sanctum')->group(function () {
         Route::get('/me', MeController::class)->name('me');
         Route::post('/logout', LogoutController::class)->name('logout');
+
+        Route::post('/email/verification-notification', ResendVerificationEmailController::class)
+            ->middleware('throttle:6,1')
+            ->name('verification.send');
     });
 });
+
+// Laravel's verification e-mail links to the route named "verification.verify",
+// so this route keeps that exact name (outside the "api.v1." name prefix).
+Route::get('/v1/email/verify/{id}/{hash}', VerifyEmailController::class)
+    ->middleware(['signed', 'throttle:6,1'])
+    ->name('verification.verify');
