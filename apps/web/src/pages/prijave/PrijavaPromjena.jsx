@@ -51,7 +51,7 @@ export default function PrijavaPromjena() {
     const [cacheBust] = useState(Date.now());
 
     useEffect(() => {
-        if (prijava?.id && authUser.uloga !== 'admin' && String(prijava.operater_id) !== String(authUser.id)) {
+        if (prijava?.id && authUser.role !== 'admin' && String(prijava.operater_id) !== String(authUser.id)) {
             navigate(RouteNames.HOME, { replace: true });
         }
     }, [prijava, authUser, navigate]);
@@ -161,7 +161,7 @@ export default function PrijavaPromjena() {
             hideLoading();
         }
     }
-    
+
     return (
         <Container className="my-5">
             <Card className="shadow-sm border-0 rounded-3">

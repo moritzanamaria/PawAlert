@@ -13,7 +13,7 @@ function Navbar() {
   const [show, setShow] = useState(false)
   const handleClose = () => setShow(false)
   const handleShow = () => setShow(true)
-  const { isLoggedIn, logout, authUser } = useAuth()
+  const { isLoggedIn, isAdmin, logout, authUser } = useAuth()
   const { pathname } = useLocation()
   const stranica = pronadiStranicu(pathname)
 
@@ -71,13 +71,13 @@ function Navbar() {
                   <Nav.Link
                     as={NavLink}
                     className="pa-nav-link"
-                    to={authUser?.uloga === 'admin' ? RouteNames.NADZORNA_PLOCA : RouteNames.MOJ_PROFIL}
+                    to={isAdmin ? RouteNames.NADZORNA_PLOCA : RouteNames.MOJ_PROFIL}
                     onClick={handleClose}
                   >
-                    {authUser?.uloga === 'admin' ? 'Nadzorna ploča' : 'Moj profil'}
+                    {isAdmin ? 'Nadzorna ploča' : 'Moj profil'}
                   </Nav.Link>
 
-                  {authUser?.uloga === 'admin' && (
+                  {isAdmin && (
                     <>
                       <Nav.Link as={NavLink} to={RouteNames.PRIJAVE_PREGLED} className="pa-nav-link" onClick={handleClose}>Pregled prijava</Nav.Link>
                       <NavDropdown

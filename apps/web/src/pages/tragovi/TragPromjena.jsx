@@ -79,7 +79,7 @@ export default function TragPromjena() {
     }
 
     useEffect(() => {
-        if (trag?.id && authUser.uloga !== 'admin' && String(trag.operater_id) !== String(authUser.id)) {
+        if (trag?.id && authUser.role !== 'admin' && String(trag.operater_id) !== String(authUser.id)) {
             navigate(RouteNames.HOME, { replace: true });
         }
     }, [trag, authUser, navigate]);
@@ -109,7 +109,7 @@ export default function TragPromjena() {
         }
     }, [params.id]);
 
-    
+
     async function obradiSubmit(e) {
         e.preventDefault()
         const podaci = new FormData(e.target)
