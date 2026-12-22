@@ -25,7 +25,6 @@ import OperaterPregled from './pages/operateri/OperaterPregled'
 import OperaterNovi from './pages/operateri/OperaterNovi'
 import OperaterPromjena from './pages/operateri/OperaterPromjena'
 import OperaterPromjenaLozinke from './pages/operateri/OperaterPromjenaLozinke'
-import useAuth from './hooks/useAuth'
 import Login from './pages/login/Login'
 import Registracija from './pages/registracija/Registracija'
 import NadzornaPloca from './pages/NadzornaPloca'
@@ -33,9 +32,9 @@ import MojProfil from './pages/MojProfil'
 import LoadingSpinner from "./components/LoadingSpinner"
 import PotvrdaModal from './components/PotvrdaModal'
 import NaslovStranice from './components/NaslovStranice'
+import RequireAuth from './components/RequireAuth'
 
 export default function App() {
-  const { isLoggedIn, authUser } = useAuth()
 
   return (
     <>
@@ -46,15 +45,16 @@ export default function App() {
         <ScrollToTop />
         <Navbar />
         <main id="sadrzaj" tabIndex={-1}>
-        <NaslovStranice />
-        <Routes>
-          <Route path="*" element={<Navigate to={RouteNames.HOME} replace />} />
-          <Route path={RouteNames.HOME} element={<Pocetna />} />
-          <Route path={RouteNames.KATALOG} element={<Katalog />} />
-          <Route path={RouteNames.LOGIN} element={<Login />} />
-          <Route path={RouteNames.DETALJI_SLUCAJA} element={<DetaljiSlucaja />} />
-          {isLoggedIn ? (
-            <>
+          <NaslovStranice />
+          <Routes>
+            <Route path="*" element={<Navigate to={RouteNames.HOME} replace />} />
+            <Route path={RouteNames.HOME} element={<Pocetna />} />
+            <Route path={RouteNames.KATALOG} element={<Katalog />} />
+            <Route path={RouteNames.LOGIN} element={<Login />} />
+            <Route path={RouteNames.REGISTRACIJA} element={<Registracija />} />
+            <Route path={RouteNames.DETALJI_SLUCAJA} element={<DetaljiSlucaja />} />
+
+            <Route element={<RequireAuth />}>
               <Route path={RouteNames.PRIJAVA_NOVA} element={<PrijavaNova />} />
               <Route path={RouteNames.PRIJAVA_PROMJENA} element={<PrijavaPromjena />} />
               <Route path={RouteNames.TRAG_NOVI} element={<TragNovi />} />
@@ -66,29 +66,22 @@ export default function App() {
               <Route path={RouteNames.VRSTA_NOVA} element={<VrstaNova />} />
               <Route path={RouteNames.VRSTA_PROMJENA} element={<VrstaPromjena />} />
               <Route path={RouteNames.MOJ_PROFIL} element={<MojProfil />} />
+            </Route>
 
-              {authUser.uloga === 'admin' && (
-                <>
-                  <Route path={RouteNames.NADZORNA_PLOCA} element={<NadzornaPloca />} />
-                  <Route path={RouteNames.TIPOVI_I_VRSTE_PREGLED} element={<TipoviIVrstePregled />} />
-                  <Route path={RouteNames.PRIJAVE_PREGLED} element={<PrijavePregled />} />
-                  <Route path={RouteNames.TRAG_PREGLED} element={<TragPregled />} />
-                  <Route path={RouteNames.OZNAKE_PREGLED} element={<OznakePregled />} />
-                  <Route path={RouteNames.OPERATERI} element={<OperaterPregled />} />
-                  <Route path={RouteNames.OPERATERI_NOVI} element={<OperaterNovi />} />
-                  <Route path={RouteNames.OPERATERI_PROMJENA} element={<OperaterPromjena />} />
-                  <Route path={RouteNames.OPERATERI_PROMJENA_LOZINKE} element={<OperaterPromjenaLozinke />} />
-                  <Route path={RouteNames.GENERIRANJE_PODATAKA} element={<GeneriranjePodataka />} />
-                </>
-              )}
+            <Route element={<RequireAuth role="admin" />}>
+              <Route path={RouteNames.NADZORNA_PLOCA} element={<NadzornaPloca />} />
+              <Route path={RouteNames.TIPOVI_I_VRSTE_PREGLED} element={<TipoviIVrstePregled />} />
+              <Route path={RouteNames.PRIJAVE_PREGLED} element={<PrijavePregled />} />
+              <Route path={RouteNames.TRAG_PREGLED} element={<TragPregled />} />
+              <Route path={RouteNames.OZNAKE_PREGLED} element={<OznakePregled />} />
+              <Route path={RouteNames.OPERATERI} element={<OperaterPregled />} />
+              <Route path={RouteNames.OPERATERI_NOVI} element={<OperaterNovi />} />
+              <Route path={RouteNames.OPERATERI_PROMJENA} element={<OperaterPromjena />} />
+              <Route path={RouteNames.OPERATERI_PROMJENA_LOZINKE} element={<OperaterPromjenaLozinke />} />
+              <Route path={RouteNames.GENERIRANJE_PODATAKA} element={<GeneriranjePodataka />} />
+            </Route>
+          </Routes>
 
-            </>
-          ) : (
-            <>
-              <Route path={RouteNames.REGISTRACIJA} element={<Registracija />} />
-            </>
-          )}
-        </Routes>
         </main>
 
         <hr />
