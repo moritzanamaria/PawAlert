@@ -27,9 +27,7 @@ export const loginSchema = z.object({
         : "Unesite ispravan email format!"
   }).trim(),
 
-  lozinka: z.string()
-    .min(8, "Lozinka mora imati najmanje 8 znakova!")
-    .regex(passwordRegex, "Lozinka mora sadržavati: veliko slovo, malo slovo, broj i interpunkcijski znak!")
+  lozinka: z.string().min(1, "Lozinka je obavezna!")
 });
 
 export const promjenaLozinkeSchema = z.object({
