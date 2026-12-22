@@ -37,7 +37,8 @@ export const RouteNames = {
   MOJ_PROFIL: '/moj-profil'
 };
 
-export const putanja = (ruta, id) => ruta.replace(":id", id);
+export const putanja = (ruta: string, id: string | number) =>
+  ruta.replace(":id", String(id));
 
 export const CENTAR_OSIJEK = [45.5550, 18.6955];
 

@@ -87,5 +87,8 @@ jobs:
       - name: Lint (oxlint)
         run: npm run lint
 
+      - name: Type check (tsc)
+        run: npm run typecheck
+
       - name: Build
         run: npm run build
