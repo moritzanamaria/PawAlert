@@ -8,18 +8,22 @@ import { BrowserRouter } from 'react-router-dom'
 import { AuthProvider } from './components/AuthContext.jsx'
 import { LoadingProvider } from './components/LoadingContext.jsx'
 import { ModalProvider } from './components/ModalContext.jsx'
+import { QueryClientProvider } from '@tanstack/react-query'
+import { queryClient } from './lib/queryClient'
 
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
-      <LoadingProvider>
-        <ModalProvider>
-          <AuthProvider>
-            <App />
-          </AuthProvider>
-        </ModalProvider>
-      </LoadingProvider>
-    </BrowserRouter>
+    <QueryClientProvider client={queryClient}>
+      <BrowserRouter>
+        <LoadingProvider>
+          <ModalProvider>
+            <AuthProvider>
+              <App />
+            </AuthProvider>
+          </ModalProvider>
+        </LoadingProvider>
+      </BrowserRouter>
+    </QueryClientProvider>
   </StrictMode>,
 )
