@@ -1,13 +1,12 @@
 import { api, ApiError } from './api';
 import type { User } from '../types/user';
+import type { LoginInput, RegisterInput } from '../schemas/authSchemas';
+
+// TanStack Query cache key for the logged-in user.
+export const CURRENT_USER_KEY = ['auth', 'me'];
 
 // Laravel API Resources wrap the payload in a "data" key.
 type Resource<T> = { data: T };
-
-export interface LoginCredentials {
-  email: string;
-  password: string;
-}
 
 export async function fetchCurrentUser(): Promise<User | null> {
   try {
@@ -24,8 +23,14 @@ export async function fetchCurrentUser(): Promise<User | null> {
   }
 }
 
-export async function login(credentials: LoginCredentials): Promise<User> {
+export async function login(credentials: LoginInput): Promise<User> {
   const response = await api.post<Resource<User>>('/login', credentials);
+
+  return response.data;
+}
+
+export async function register(input: RegisterInput): Promise<User> {
+  const response = await api.post<Resource<User>>('/register', input);
 
   return response.data;
 }
@@ -33,3 +38,4 @@ export async function login(credentials: LoginCredentials): Promise<User> {
 export async function logout(): Promise<void> {
   await api.post<void>('/logout');
 }
+ 
