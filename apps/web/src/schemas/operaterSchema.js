@@ -19,17 +19,6 @@ export const operaterSchema = z.object({
   })
 });
 
-export const loginSchema = z.object({
-  email: z.email({
-    error: (issue) =>
-      !issue.input || (typeof issue.input === 'string' && issue.input.trim() === '')
-        ? "Email je obavezan!"
-        : "Unesite ispravan email format!"
-  }).trim(),
-
-  lozinka: z.string().min(1, "Lozinka je obavezna!")
-});
-
 export const promjenaLozinkeSchema = z.object({
   novaLozinka: z.string()
     .min(8, "Lozinka mora imati najmanje 8 znakova!")
