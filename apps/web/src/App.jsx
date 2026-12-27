@@ -33,6 +33,9 @@ import LoadingSpinner from "./components/LoadingSpinner"
 import PotvrdaModal from './components/PotvrdaModal'
 import NaslovStranice from './components/NaslovStranice'
 import RequireAuth from './components/RequireAuth'
+import ForgotPassword from './pages/password/ForgotPassword'
+import ResetPassword from './pages/password/ResetPassword'
+import VerifyEmailBanner from './components/VerifyEmailBanner'
 
 export default function App() {
 
@@ -46,12 +49,15 @@ export default function App() {
         <Navbar />
         <main id="sadrzaj" tabIndex={-1}>
           <NaslovStranice />
+          <VerifyEmailBanner />
           <Routes>
             <Route path="*" element={<Navigate to={RouteNames.HOME} replace />} />
             <Route path={RouteNames.HOME} element={<Pocetna />} />
             <Route path={RouteNames.KATALOG} element={<Katalog />} />
             <Route path={RouteNames.LOGIN} element={<Login />} />
             <Route path={RouteNames.REGISTRACIJA} element={<Registracija />} />
+            <Route path={RouteNames.FORGOT_PASSWORD} element={<ForgotPassword />} />
+            <Route path={RouteNames.RESET_PASSWORD} element={<ResetPassword />} />
             <Route path={RouteNames.DETALJI_SLUCAJA} element={<DetaljiSlucaja />} />
 
             <Route element={<RequireAuth />}>
