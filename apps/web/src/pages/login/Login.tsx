@@ -58,6 +58,13 @@ export default function Login() {
         <Alert variant="success">Email je potvrđen. Sada se možete prijaviti.</Alert>
       )}
 
+
+      {searchParams.get('reset') === '1' && (
+
+        <Alert variant="success">Lozinka je promijenjena. Prijavite se novom lozinkom.</Alert>
+
+      )}
+
       {import.meta.env.DEV && (
         <Row className="mb-3 g-2">
           {DEMO_ACCOUNTS.map((account) => (
@@ -109,6 +116,13 @@ export default function Login() {
               <Form.Control.Feedback type="invalid">{errors.password?.message}</Form.Control.Feedback>
             </Form.Group>
 
+
+            <div className="text-end mt-1">
+              <small>
+                <Link to={RouteNames.FORGOT_PASSWORD}>Zaboravili ste lozinku?</Link>
+              </small>
+            </div>
+
             <hr />
 
             <div className="d-flex flex-column flex-md-row gap-2 justify-content-between align-items-md-center mt-4">
@@ -125,4 +139,3 @@ export default function Login() {
     </Container>
   );
 }
- 
