@@ -14,6 +14,11 @@
 <p align="center">
   <a href="https://github.com/moritzanamaria/pawalert/actions/workflows/ci.yml"><img src="https://github.com/moritzanamaria/pawalert/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2d8a68" alt="MIT license"></a>
+  <a href="https://laravel.com/"><img src="https://img.shields.io/badge/Laravel-13-2d8a68?logo=laravel&logoColor=white" alt="Laravel 13"></a>
+  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19-2d8a68?logo=react&logoColor=white" alt="React 19"></a>
+  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-7-2d8a68?logo=typescript&logoColor=white" alt="TypeScript 7"></a>
+  <a href="https://www.postgresql.org/"><img src="https://img.shields.io/badge/PostgreSQL-18-2d8a68?logo=postgresql&logoColor=white" alt="PostgreSQL 18"></a>
+ 
 </p>
  
 > **Note:** the version submitted for the course is kept under the tag [`v1.0-edunova`](https://github.com/moritzanamaria/pawalert/tree/v1.0-edunova). I am now developing the project further as PawAlert v2.
@@ -84,11 +89,23 @@
  
 | Area | Tools |
 |---|---|
-| API | Laravel 13 (PHP 8.5), REST under `/api/v1` |
+| API | Laravel 13 (PHP 8.5), REST under `/api/v1`, Form Requests, API Resources |
+| Auth | Laravel Sanctum (SPA cookies + CSRF), e-mail verification, password reset, roles (user, organization, admin) |
 | Database | PostgreSQL 18 + PostGIS |
-| Tests and quality | Pest, Pint, oxlint |
+| Frontend | TypeScript (gradual migration), TanStack Query, React Hook Form + Zod |
+| Tests and quality | Pest, Larastan (level 6), Pint, tsc, oxlint |
 | Environment | Docker Compose (api, web, db, mailpit, queue) |
-| CI | GitHub Actions (style, tests, lint and build on every PR) |
+| CI | GitHub Actions (style, static analysis, tests, type check, lint and build on every PR) |
+
+**Progress**
+ 
+- [x] Phase 0: monorepo, Laravel API, Docker, CI, docs
+- [x] Phase 1: users and authentication on the API (register, verify e-mail, log in, reset password)
+- [ ] Phase 2: reports and sightings on the API (replacing Firebase)
+- [ ] Phase 3: images, queue and e-mail notifications
+- [ ] Phase 4: moderation, GDPR and dashboard
+- [ ] Phase 5: E2E tests, API docs and deployment
+- [ ] Phase 6: PWA, push notifications and i18n
  
 Key technical decisions are documented in [`docs/decisions`](docs/decisions): [monorepo](docs/decisions/0001-monorepo.md) and [Laravel + Sanctum](docs/decisions/0002-laravel-sanctum.md).
  
@@ -103,7 +120,7 @@ cp apps/api/.env.example apps/api/.env
 docker compose run --rm api composer install
 docker compose run --rm api php artisan key:generate
 docker compose up -d --build
-docker compose exec api php artisan migrate
+docker compose exec api php artisan migrate --seed
 ```
  
 On Windows (PowerShell) use `Copy-Item` instead of `cp`.
@@ -114,12 +131,24 @@ On Windows (PowerShell) use `Copy-Item` instead of `cp`.
 | API health | http://localhost:8000/api/v1/health |
 | Mailpit (local e-mails) | http://localhost:8025 |
 | PostgreSQL | localhost:5432 (user and database `pawalert`) |
+
+Demo accounts from the seeder (password `password` for all):
+ 
+| Role | E-mail |
+|---|---|
+| Admin | admin@pawalert.test |
+| Organization | shelter@pawalert.test |
+| User | user@pawalert.test |
+ 
+E-mails (verification, password reset) do not leave your machine: open them in Mailpit.
  
 Useful commands:
  
 ```bash
 docker compose exec api php artisan test       # tests (Pest)
 docker compose exec api vendor/bin/pint        # PHP code style
+docker compose exec api vendor/bin/phpstan analyse --memory-limit=1G   # static analysis (Larastan)
+docker compose exec web npm run typecheck      # TypeScript check
 docker compose logs -f web                     # frontend logs
 docker compose down                            # stop everything
 ```
@@ -155,7 +184,7 @@ VITE_FIREBASE_APP_ID=
  
 ### Data source
  
-The data source is selected in `apps/web/src/constants.js`:
+The data source is selected in `apps/web/src/constants.ts`:
  
 ```js
 // localStorage   memorija   firebase
@@ -205,7 +234,7 @@ All paths are inside `apps/web/`. Folder and file names are in Croatian, as in t
 src/
   App.jsx            routes (public, signed-in and admin)
   main.jsx           BrowserRouter > LoadingProvider > ModalProvider > AuthProvider > App
-  constants.js       route names, data source, localStorage prefixes, image URL
+  constants.ts       route names, data source, localStorage prefixes, image URL
   components/        Navbar, Sidebar, MapView, TragoviMapa, LokacijaPicker, BrandMark,
                      LoadingSpinner, PotvrdaModal, contexts (Auth, Loading, Modal)...
   hooks/             useAuth, useLoading, useModal
