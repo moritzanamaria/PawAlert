@@ -32,6 +32,9 @@ export const RouteNames = {
 
   LOGIN: '/login',
   REGISTRACIJA: '/registracija',
+  FORGOT_PASSWORD: '/zaboravljena-lozinka',
+  // Must match the link in the API's reset e-mail (AppServiceProvider).
+  RESET_PASSWORD: '/reset-password',
 
   NADZORNA_PLOCA: '/nadzorna-ploca',
   MOJ_PROFIL: '/moj-profil'

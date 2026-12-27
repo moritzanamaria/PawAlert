@@ -9,6 +9,8 @@ const STRANICE = [
   { ruta: RouteNames.PRIJAVE_PREGLED, naslov: "Pregled prijava", uIzborniku: true },
   { ruta: RouteNames.LOGIN, naslov: "Prijava", uIzborniku: true },
   { ruta: RouteNames.REGISTRACIJA, naslov: "Registracija", uIzborniku: true },
+  { ruta: RouteNames.FORGOT_PASSWORD, naslov: "Zaboravljena lozinka" },
+  { ruta: RouteNames.RESET_PASSWORD, naslov: "Nova lozinka" },
 
   { ruta: RouteNames.DETALJI_SLUCAJA, naslov: "Detalji slučaja" },
   { ruta: RouteNames.PRIJAVA_NOVA, naslov: "Nova prijava" },

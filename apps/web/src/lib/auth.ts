@@ -1,6 +1,6 @@
 import { api, ApiError } from './api';
 import type { User } from '../types/user';
-import type { LoginInput, RegisterInput } from '../schemas/authSchemas';
+import type { LoginInput, RegisterInput, ForgotPasswordInput, ResetPasswordInput } from '../schemas/authSchemas';
 
 // TanStack Query cache key for the logged-in user.
 export const CURRENT_USER_KEY = ['auth', 'me'];
@@ -38,4 +38,20 @@ export async function register(input: RegisterInput): Promise<User> {
 export async function logout(): Promise<void> {
   await api.post<void>('/logout');
 }
- 
+
+type Message = { message: string };
+
+export async function forgotPassword(input: ForgotPasswordInput): Promise<void> {
+  await api.post<Message>('/forgot-password', input);
+}
+
+// The token and e-mail come from the link in the reset e-mail.
+export async function resetPassword(
+  input: ResetPasswordInput & { token: string; email: string },
+): Promise<void> {
+  await api.post<Message>('/reset-password', input);
+}
+
+export async function resendVerificationEmail(): Promise<void> {
+  await api.post<Message>('/email/verification-notification');
+}
