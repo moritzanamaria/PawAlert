@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call(LookupSeeder::class);
         User::factory()->admin()->create([
             'name' => 'PawAlert Admin',
             'email' => 'admin@pawalert.test',
