@@ -44,6 +44,14 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
         Route::post('/email/verification-notification', ResendVerificationEmailController::class)
             ->middleware('throttle:6,1')
             ->name('verification.send');
+
+        // Only admins may change lookup lists (checked by policies in the controllers).
+        Route::apiResource('species', SpeciesController::class)
+            ->only(['store', 'update', 'destroy'])
+            ->parameters(['species' => 'species']);
+        Route::apiResource('report-types', ReportTypeController::class)->only(['store', 'update', 'destroy']);
+        Route::apiResource('tags', TagController::class)->only(['store', 'update', 'destroy']);
+
     });
 });
 
