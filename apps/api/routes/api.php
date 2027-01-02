@@ -9,10 +9,20 @@ use App\Http\Controllers\Api\V1\Auth\ResendVerificationEmailController;
 use App\Http\Controllers\Api\V1\Auth\ResetPasswordController;
 use App\Http\Controllers\Api\V1\Auth\VerifyEmailController;
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\Api\V1\ReportTypeController;
+use App\Http\Controllers\Api\V1\SpeciesController;
+use App\Http\Controllers\Api\V1\TagController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->name('api.v1.')->group(function () {
     Route::get('/health', HealthController::class)->name('health');
+
+    // Public lookup lists (species, report types, tags) used by forms and filters.
+    Route::apiResource('species', SpeciesController::class)
+        ->only(['index', 'show'])
+        ->parameters(['species' => 'species']);
+    Route::apiResource('report-types', ReportTypeController::class)->only(['index', 'show']);
+    Route::apiResource('tags', TagController::class)->only(['index', 'show']);
 
     // Max 6 registration attempts per minute per IP address.
     Route::post('/register', RegisterController::class)
